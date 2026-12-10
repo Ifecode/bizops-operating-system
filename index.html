@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scale-Up BizOps &amp; Compliance Operating System</title>
+  <meta name="description" content="Client-side Business Operations Operating System: quarterly OKRs, 6-function weekly KPI scorecards, RACI handovers, versioned SOP library, ISO 27001 / NDPA compliance, and Monthly Business Review generator." />
+  <meta name="theme-color" content="#F8FAF9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%230F5C45'/><path d='M6 12.5L10 16.5L18 8.5' stroke='%23FFFFFF' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2" />
+            <rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2" />
+            <circle cx="17" cy="17" r="4" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">BizOps Operating System</span>
+          <span class="brand-sub">Cross-Functional Governance, SOPs &amp; Compliance</span>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Operating system sections">
+        <button id="tab-rhythm" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-rhythm">Operating Rhythm &amp; OKRs</button>
+        <button id="tab-sops" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-sops">SOP Library</button>
+        <button id="tab-compliance" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-compliance">Compliance &amp; Expansion</button>
+        <button id="tab-guide" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-guide">How to Use</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero-strip" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">One operating model across Sales, CX, Product, Engineering, Finance, and People</h1>
+        <p class="hero-subtitle">
+          Run quarterly OKRs and weekly scorecards, enforce cross-team RACI handovers, maintain a reviewed SOP library, and stay audit-ready across Nigeria, Ghana, and Kenya.
+          <button id="btn-open-guide" class="inline-guide-btn" type="button">New here? Read the 2-minute guide</button>
+        </p>
+      </div>
+      <div id="status-toast" class="status-toast" aria-live="polite" role="status"></div>
+    </section>
+
+    <!-- PANEL 1: OPERATING RHYTHM, OKRS & FUNCTIONAL SCORECARDS -->
+    <section id="panel-rhythm" class="panel-view" role="tabpanel" aria-labelledby="tab-rhythm">
+      <div class="kpi-grid" aria-label="Executive company operating health">
+        <article class="kpi-card">
+          <span class="kpi-label">Company OKR Attainment</span>
+          <strong id="kpi-okr-avg" class="kpi-value">0%</strong>
+          <span class="kpi-meta">Weighted progress across 6 objectives</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Avg. Handover On-Time SLA</span>
+          <strong id="kpi-handover-sla" class="kpi-value">0%</strong>
+          <span class="kpi-meta">Sales, CX, Product, Eng &amp; Finance flows</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">SOP Currency &amp; Review Rate</span>
+          <strong id="kpi-sop-health" class="kpi-value text-good">0%</strong>
+          <span class="kpi-meta">Versioned runbooks within review window</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Compliance Control Readiness</span>
+          <strong id="kpi-compliance-score" class="kpi-value">0%</strong>
+          <span class="kpi-meta">ISO 27001, NDPA, Ghana &amp; Kenya DPA</span>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Quarterly Company OKRs</h2>
+            <p class="card-sub">Adjust weekly key result progress directly during leadership check-ins.</p>
+          </div>
+          <div class="toolbar-actions">
+            <button id="btn-toggle-add-okr" class="btn btn-primary" type="button">Add OKR</button>
+            <button id="btn-reset-all" class="btn btn-ghost" type="button">Reset sample data</button>
+          </div>
+        </div>
+
+        <div id="okr-form-panel" class="drawer-form" hidden>
+          <h3>Create Quarterly Key Result</h3>
+          <form id="okr-form" class="form-grid" novalidate>
+            <label class="field">
+              <span>Function</span>
+              <select id="okr-fn" name="okrFn">
+                <option value="Sales & Revenue">Sales &amp; Revenue</option>
+                <option value="Customer Experience (CX)">Customer Experience (CX)</option>
+                <option value="Product & Engineering">Product &amp; Engineering</option>
+                <option value="Finance & Procurement">Finance &amp; Procurement</option>
+                <option value="Compliance & Security">Compliance &amp; Security</option>
+                <option value="People & Expansion">People &amp; Expansion</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span>Objective</span>
+              <input id="okr-obj" name="okrObj" type="text" autocomplete="off" required placeholder="e.g. Accelerate enterprise implementation cycle…" />
+            </label>
+            <label class="field span-2">
+              <span>Measurable Key Result</span>
+              <input id="okr-kr" name="okrKr" type="text" autocomplete="off" required placeholder="e.g. Cut onboarding kickoff time below 24h across 95% of deals…" />
+            </label>
+            <label class="field">
+              <span>Accountable Owner</span>
+              <input id="okr-owner" name="okrOwner" type="text" autocomplete="off" value="BizOps Lead" required />
+            </label>
+            <label class="field">
+              <span>Starting Progress (%)</span>
+              <input id="okr-progress" name="okrProgress" type="number" min="0" max="100" step="5" value="50" required />
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save OKR</button>
+              <button id="btn-cancel-okr" class="btn btn-ghost" type="button">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="okr-list" class="okr-grid"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Weekly Functional Scorecards &amp; Team Charters</h2>
+            <p class="card-sub">Inspect each department's clear purpose, key handoffs, and 4 weekly leadership KPIs.</p>
+          </div>
+          <div id="fn-selector-bar" class="fn-pills" role="group" aria-label="Select business function"></div>
+        </div>
+
+        <div id="fn-charter-box" class="charter-box"></div>
+        <div id="fn-metrics-grid" class="metrics-4-grid"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Cross-Functional RACI &amp; Handover SLAs</h2>
+            <p class="card-sub">Track ownership across inter-team boundaries so critical work never stalls between departments.</p>
+          </div>
+          <button id="btn-export-handovers-csv" class="btn btn-secondary" type="button">Export RACI CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table" aria-label="Cross-functional RACI and handover SLAs">
+            <thead>
+              <tr>
+                <th>Handover Flow</th>
+                <th>RACI Ownership</th>
+                <th>Target SLA</th>
+                <th>On-Time Rate</th>
+                <th>Status &amp; Action</th>
+              </tr>
+            </thead>
+            <tbody id="handover-table-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- PANEL 2: VERSION-CONTROLLED FUNCTIONAL SOP LIBRARY -->
+    <section id="panel-sops" class="panel-view" role="tabpanel" aria-labelledby="tab-sops" hidden>
+      <article class="card">
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <label class="filter-item">
+              <span class="sr-only">Search SOP library</span>
+              <input id="sop-search" name="sopSearch" type="search" autocomplete="off" placeholder="Search SOP code, title, or owner…" />
+            </label>
+            <label class="filter-item">
+              <span class="sr-only">Filter SOP by function</span>
+              <select id="sop-fn-filter" name="sopFn">
+                <option value="all">All Functions</option>
+                <option value="Sales">Sales</option>
+                <option value="CX">CX</option>
+                <option value="Product">Product</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Finance">Finance</option>
+                <option value="People">People</option>
+              </select>
+            </label>
+            <label class="filter-item">
+              <span class="sr-only">Filter SOP by status</span>
+              <select id="sop-status-filter" name="sopStatus">
+                <option value="all">All Review States</option>
+                <option value="Current">Current</option>
+                <option value="Due Soon">Due Soon</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+            </label>
+          </div>
+          <div class="toolbar-actions">
+            <button id="btn-toggle-add-sop" class="btn btn-primary" type="button">Publish new SOP</button>
+            <button id="btn-export-sops-csv" class="btn btn-secondary" type="button">Export SOP register CSV</button>
+          </div>
+        </div>
+
+        <div id="sop-form-panel" class="drawer-form" hidden>
+          <h3>Publish Standard Operating Procedure</h3>
+          <form id="sop-form" class="form-grid" novalidate>
+            <label class="field">
+              <span>SOP Code</span>
+              <input id="sop-code" name="sopCode" type="text" autocomplete="off" required placeholder="SOP-OPS-03…" />
+            </label>
+            <label class="field span-2">
+              <span>Procedure Title</span>
+              <input id="sop-title" name="sopTitle" type="text" autocomplete="off" required placeholder="e.g. Monthly SaaS Procurement & Finance Sign-Off…" />
+            </label>
+            <label class="field">
+              <span>Function</span>
+              <select id="sop-fn" name="sopFn">
+                <option value="Sales">Sales</option>
+                <option value="CX">CX</option>
+                <option value="Product">Product</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Finance">Finance</option>
+                <option value="People">People</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Named Owner</span>
+              <input id="sop-owner" name="sopOwner" type="text" autocomplete="off" value="BizOps Lead" required />
+            </label>
+            <label class="field">
+              <span>Initial Version</span>
+              <input id="sop-version" name="sopVersion" type="text" autocomplete="off" value="1.0" required />
+            </label>
+            <label class="field">
+              <span>Next Review Date</span>
+              <input id="sop-review" name="sopReview" type="date" value="2027-03-10" required />
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Add to SOP library</button>
+              <button id="btn-cancel-sop" class="btn btn-ghost" type="button">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clean-table" aria-label="Versioned SOP registry">
+            <thead>
+              <tr>
+                <th>Code &amp; Version</th>
+                <th>Standard Operating Procedure</th>
+                <th>Function</th>
+                <th>Owner</th>
+                <th>Next Review</th>
+                <th>Adoption</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="sop-table-body"></tbody>
+          </table>
+          <div id="sop-empty-state" class="empty-state" hidden>
+            No SOPs match your current search or review state filter.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PANEL 3: COMPLIANCE, RISK REGISTER, EXPANSION & MBR -->
+    <section id="panel-compliance" class="panel-view" role="tabpanel" aria-labelledby="tab-compliance" hidden>
+      <div class="two-col-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>ISO 27001 &amp; Multi-Country DPA Controls</h2>
+              <p class="card-sub">Click any status pill to advance compliance state across Nigeria, Ghana, and Kenya.</p>
+            </div>
+            <label class="compact-select" for="control-framework-filter">
+              <span class="sr-only">Filter controls by framework</span>
+              <select id="control-framework-filter" name="controlFramework">
+                <option value="all">All Frameworks</option>
+                <option value="ISO 27001">ISO 27001</option>
+                <option value="Nigeria NDPA">Nigeria NDPA</option>
+                <option value="Ghana DPA">Ghana DPA</option>
+                <option value="Kenya DPA">Kenya DPA</option>
+              </select>
+            </label>
+          </div>
+          <div id="controls-list" class="controls-stack"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Africa Expansion Playbook (Ghana &amp; Kenya)</h2>
+              <p id="expansion-summary" class="card-sub">Readiness gates covering regulatory DPA filings, local payroll partners, hiring, and reporting rhythm.</p>
+            </div>
+            <label class="compact-select" for="expansion-select">
+              <span class="sr-only">Select target market</span>
+              <select id="expansion-select" name="expansionSelect">
+                <option value="ghana">Ghana Market Launch</option>
+                <option value="kenya">Kenya Market Launch</option>
+              </select>
+            </label>
+          </div>
+          <div class="progress-row">
+            <div class="progress-track" aria-hidden="true">
+              <div id="expansion-progress-bar" class="progress-fill" style="width: 33%"></div>
+            </div>
+            <span id="expansion-progress-text" class="progress-text">2 / 6 complete (33%)</span>
+          </div>
+          <div id="expansion-checklist" class="checklist-stack"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Live Operational &amp; Compliance Risk Register</h2>
+            <p class="card-sub">Score likelihood against impact and track concrete mitigations across teams.</p>
+          </div>
+          <button id="btn-toggle-add-risk" class="btn btn-primary" type="button">Log risk</button>
+        </div>
+
+        <div id="risk-form-panel" class="drawer-form" hidden>
+          <h3>Register Operational or Regulatory Risk</h3>
+          <form id="risk-form" class="form-grid" novalidate>
+            <label class="field span-2">
+              <span>Risk Summary</span>
+              <input id="rsk-title" name="riskTitle" type="text" autocomplete="off" required placeholder="e.g. Statutory tax API timeout on payday cutoff…" />
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <input id="rsk-category" name="riskCategory" type="text" autocomplete="off" value="Regulatory Compliance" required />
+            </label>
+            <label class="field">
+              <span>Owner</span>
+              <input id="rsk-owner" name="riskOwner" type="text" autocomplete="off" value="BizOps & Legal" required />
+            </label>
+            <label class="field">
+              <span>Likelihood (1-5)</span>
+              <input id="rsk-likelihood" name="riskLikelihood" type="number" min="1" max="5" value="3" required />
+            </label>
+            <label class="field">
+              <span>Impact (1-5)</span>
+              <input id="rsk-impact" name="riskImpact" type="number" min="1" max="5" value="4" required />
+            </label>
+            <label class="field span-2">
+              <span>Mitigation Action</span>
+              <input id="rsk-mitigation" name="riskMitigation" type="text" autocomplete="off" required placeholder="Define backup process or automated check…" />
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Add to risk register</button>
+              <button id="btn-cancel-risk" class="btn btn-ghost" type="button">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clean-table" aria-label="Operational risk register">
+            <thead>
+              <tr>
+                <th>Risk ID</th>
+                <th>Risk &amp; Mitigation</th>
+                <th>Category</th>
+                <th>Score (L x I)</th>
+                <th>Owner</th>
+                <th>Status &amp; Action</th>
+              </tr>
+            </thead>
+            <tbody id="risk-table-body"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Monthly Business Review (MBR) &amp; Board Update</h2>
+            <p class="card-sub">Synthesizes live OKRs, handover SLAs, SOP currency, ISO/NDPA readiness, and expansion status.</p>
+          </div>
+          <div class="toolbar-actions">
+            <button id="btn-copy-mbr" class="btn btn-primary btn-sm" type="button">Copy MBR brief</button>
+            <button id="btn-download-mbr" class="btn btn-secondary btn-sm" type="button">Download Markdown</button>
+            <button id="btn-print-mbr" class="btn btn-secondary btn-sm" type="button">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div class="mbr-grid">
+          <div class="mbr-inputs">
+            <label class="field">
+              <span>Reporting Cycle</span>
+              <input id="mbr-period" name="mbrPeriod" type="text" autocomplete="off" value="December 2026 Monthly Business Review" />
+            </label>
+            <label class="field">
+              <span>CEO / Board Executive Highlights</span>
+              <textarea id="mbr-highlights" name="mbrHighlights" rows="4">Completed Q4 operational audit across all 6 core functions; cut new-hire ramp-up to 1.2 weeks via standardized SOPs and locked ISO 27001 / Nigeria NDPA controls while advancing Ghana &amp; Kenya expansion filings.</textarea>
+            </label>
+          </div>
+          <pre id="mbr-preview" class="mbr-doc"></pre>
+        </div>
+      </article>
+    </section>
+
+    <!-- PANEL 4: HOW TO USE -->
+    <section id="panel-guide" class="panel-view" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <article class="card">
+        <h2>How to Use This Operating System in 2 Minutes</h2>
+        <p class="guide-lead">
+          Fast-growing tech companies stall when planning lives in slide decks, handovers break between Sales and CX, and compliance risks surface only during an audit. This workspace brings quarterly OKRs, weekly functional KPIs, versioned SOPs, and ISO 27001 / African DPA controls into one clear operating system.
+        </p>
+
+        <div class="guide-steps">
+          <div class="guide-step">
+            <span class="step-index">1</span>
+            <h3>Run Your Operating Rhythm</h3>
+            <p>Start on <strong>Operating Rhythm &amp; OKRs</strong> to update quarterly OKR percentages (`-10%` / `+10%`), click through all 6 departmental scorecards &amp; charters, and resolve stalled cross-functional handovers.</p>
+          </div>
+          <div class="guide-step">
+            <span class="step-index">2</span>
+            <h3>Keep Every SOP Current</h3>
+            <p>Open <strong>SOP Library</strong> to filter runbooks across Sales, CX, Product, Engineering, Finance, and People. Click <strong>Complete review</strong> on any Overdue SOP to bump its version and schedule the next 90-day check.</p>
+          </div>
+          <div class="guide-step">
+            <span class="step-index">3</span>
+            <h3>Audit Controls &amp; Export MBR</h3>
+            <p>Switch to <strong>Compliance &amp; Expansion</strong> to advance ISO 27001 / NDPA / Ghana / Kenya controls, mitigate open risks, step through new-market checklists, and copy a board-ready Monthly Business Review.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Plain-English Glossary</h2>
+        <div class="glossary-grid">
+          <div class="glossary-card">
+            <h4>RACI Handover Matrix</h4>
+            <p>Defines who is Responsible (does the work), Accountable (final sign-off), Consulted, and Informed whenever work crosses team lines such as Sales to CX or People to Engineering.</p>
+          </div>
+          <div class="glossary-card">
+            <h4>Function Charter &amp; Weekly Scorecard</h4>
+            <p>A 1-paragraph definition of what a department owns alongside 4 concrete weekly metrics so leadership reviews performance without guesswork.</p>
+          </div>
+          <div class="glossary-card">
+            <h4>NDPA / Ghana Act 843 / Kenya ODPC</h4>
+            <p>National data-protection frameworks governing lawful payroll data processing, employee consent, and cross-border transfers across Nigeria, Ghana, and Kenya.</p>
+          </div>
+          <div class="glossary-card">
+            <h4>Monthly Business Review (MBR)</h4>
+            <p>The structured leadership update combining OKR progress, SLA health, compliance posture, and top operational risks to align executives and board stakeholders.</p>
+          </div>
+        </div>
+
+        <div class="guide-cta">
+          <button id="guide-go-rhythm" class="btn btn-primary" type="button">Open Operating Rhythm &amp; OKRs</button>
+          <button id="guide-go-sops" class="btn btn-secondary" type="button">Browse SOP Library</button>
+          <button id="guide-go-compliance" class="btn btn-secondary" type="button">Inspect Compliance &amp; Expansion</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Built by <strong>Ifeoluwa Aluko</strong> for Business Operations, Strategy &amp; Multi-Market Compliance. Persists locally in browser storage.</span>
+      <nav class="footer-links" aria-label="Author links">
+        <a href="https://github.com/ifecode" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ifeoluwa-aluko" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Ifecode/bizops-operating-system" target="_blank" rel="noopener noreferrer">Repository</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js?v=1"></script>
+</body>
+</html>
